@@ -13,7 +13,6 @@ class LinkedList<T> {
 
     Node<T> head;
 
-    // Add at beginning
     public void add(T data) {
 
         Node<T> newNode = new Node<>(data);
@@ -26,7 +25,33 @@ class LinkedList<T> {
         }
     }
 
-    // Display list
+    // Pop first element
+    public T pop() {
+
+        if (head == null) {
+            return null;
+        }
+
+        T data = head.data;
+        head = head.next;
+
+        return data;
+    }
+
+    // Peek first element
+    public T peek() {
+
+        if (head == null) {
+            return null;
+        }
+
+        return head.data;
+    }
+
+    public boolean isEmpty() {
+        return head == null;
+    }
+
     public void printList() {
 
         Node<T> temp = head;
@@ -44,21 +69,31 @@ class LinkedList<T> {
         System.out.println();
     }
 }
+
 class Stack<T> {
 
     LinkedList<T> linkedList = new LinkedList<>();
 
-    // Push operation
     public void push(T data) {
         linkedList.add(data);
     }
 
-    // Display stack
+    public T pop() {
+        return linkedList.pop();
+    }
+
+    public T peek() {
+        return linkedList.peek();
+    }
+
+    public boolean isEmpty() {
+        return linkedList.isEmpty();
+    }
+
     public void printStack() {
         linkedList.printList();
     }
 }
-
 public class StackMain {
 
     public static void main(String[] args) {
@@ -71,5 +106,11 @@ public class StackMain {
 
         System.out.println("Stack:");
         stack.printStack();
+
+        System.out.println("Peek Element: " + stack.peek());
+
+        while (!stack.isEmpty()) {
+            System.out.println("Popped: " + stack.pop());
+        }
     }
 }
