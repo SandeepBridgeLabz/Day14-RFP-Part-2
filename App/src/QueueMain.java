@@ -14,7 +14,6 @@ class LinkedList<T> {
     Node<T> head;
     Node<T> tail;
 
-    // Append at end
     public void append(T data) {
 
         Node<T> newNode = new Node<>(data);
@@ -25,6 +24,23 @@ class LinkedList<T> {
             tail.next = newNode;
             tail = newNode;
         }
+    }
+
+    // Remove first element
+    public T pop() {
+
+        if (head == null) {
+            return null;
+        }
+
+        T data = head.data;
+        head = head.next;
+
+        return data;
+    }
+
+    public boolean isEmpty() {
+        return head == null;
     }
 
     public void printList() {
@@ -72,9 +88,16 @@ class Queue<T> {
 
     LinkedList<T> linkedList = new LinkedList<>();
 
-    // Enqueue operation
     public void enqueue(T data) {
         linkedList.append(data);
+    }
+
+    public T dequeue() {
+        return linkedList.pop();
+    }
+
+    public boolean isEmpty() {
+        return linkedList.isEmpty();
     }
 
     public void printQueue() {
@@ -92,6 +115,11 @@ public class QueueMain {
         queue.enqueue(70);
 
         System.out.println("Queue:");
+        queue.printQueue();
+
+        System.out.println("Dequeued: " + queue.dequeue());
+
+        System.out.println("Queue after dequeue:");
         queue.printQueue();
     }
 }
